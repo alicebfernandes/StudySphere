@@ -1,0 +1,30 @@
+:root {
+
+    /* Colors */
+
+    --primary: #2563EB;
+    --primary-hover: #1D4ED8;
+
+    --sidebar: #1E293B;
+
+    --background: #F8FAFC;
+
+    --card: #FFFFFF;
+
+    --text: #1F2937;
+
+    --text-light: #6B7280;
+
+    --success: #22C55E;
+
+    --warning: #F59E0B;
+
+    --danger: #EF4444;
+
+    --border: #E5E7EB;
+
+    --shadow: 0 10px 25px rgba(0,0,0,.08);
+
+    --radius: 16px;
+
+}

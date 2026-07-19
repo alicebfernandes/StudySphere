@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+
+{% block title %}AI Study Assistant{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/ai_assistant.css') }}">
+
+<div class="container mt-4 ai-assistant-page">
+
+    <div class="ai-intro mb-4">
+
+        <span class="ai-powered-label">
+            <i class="bi bi-stars"></i>
+            YOUR PERSONAL STUDY COMPANION
+        </span>
+
+        <h1 class="mt-2">
+            <i class="bi bi-robot"></i>
+            AI Study Assistant
+        </h1>
+
+        <p>
+            Understand difficult concepts, organize your notes,
+            and prepare for exams with personalized AI assistance.
+        </p>
+
+        <span class="ai-local-label">
+            <i class="bi bi-shield-check"></i>
+            Powered by local AI
+        </span>
+
+    </div>
+
+    {% if error %}
+
+    <div class="alert alert-danger" role="alert">
+        <i class="bi bi-exclamation-circle me-2"></i>
+        {{ error }}
+    </div>
+
+    {% endif %}
+
+    <div class="card p-4 mb-4">
+
+        <form method="POST"
+              action="{{ url_for('ai_assistant') }}"
+              id="aiAssistantForm">
+
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="mb-4">
+
+                <label for="course" class="form-label">
+                    Course (optional)
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    id="course"
+                    name="course"
+                    value="{{ course }}"
+                    maxlength="150"
+                    placeholder="e.g. Computer Science"
+                >
+
+            </div>
+
+            <h5 class="mb-3">
+                What would you like help with?
+            </h5>
+
+            <div class="ai-mode-grid mb-4">
+
+                {% set mode_details = [
+                    ("summarize", "bi-file-text",
+                    "Summarize Notes",
+                    "Condense lengthy study material."),
+
+                    ("explain", "bi-lightbulb",
+                    "Explain a Concept",
+                    "Understand difficult topics."),
+
+                    ("study_guide", "bi-book",
+                    "Create Study Guide",
+                    "Prepare for upcoming exams."),
+
+                    ("simplify", "bi-mortarboard",
+                    "Simplify Material",
+                    "Make complex information easier."),
+
+                    ("practice", "bi-list-check",
+                    "Practice Questions",
+                    "Test your understanding."),
+
+                    ("key_terms", "bi-journal-text",
+                    "Key Terms",
+                    "Review important definitions.")
+                ] %}
+
+                {% for value, icon, title, description in mode_details %}
+
+                <div class="ai-mode-option">
+
+                    <input
+                        type="radio"
+                        name="mode"
+                        id="mode_{{ value }}"
+                        value="{{ value }}"
+                        {% if mode == value %}checked{% endif %}
+                        required
+                    >
+
+                    <label for="mode_{{ value }}"
+                           class="ai-mode-card">
+
+                        <i class="bi {{ icon }} ai-mode-icon"></i>
+
+                        <strong>{{ title }}</strong>
+
+                        <span>{{ description }}</span>
+
+                    </label>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="mb-3">
+
+                <label for="notes" class="form-label">
+                    Study Material or Question
+                </label>
+
+                <textarea
+                    class="form-control"
+                    id="notes"
+                    name="notes"
+                    rows="9"
+                    maxlength="12000"
+                    placeholder="Paste your lecture notes, enter a topic, or ask a question..."
+                    required
+                >{{ notes }}</textarea>
+
+                <div class="text-end text-muted small mt-2">
+                    <span id="characterCount">0</span>
+                    / 12,000 characters
+                </div>
+
+            </div>
+
+            <button type="submit"
+                    id="generateBtn"
+                    class="btn btn-primary w-100">
+
+                <i class="bi bi-stars me-2"></i>
+                Generate AI Response
+
+            </button>
+
+            <div id="aiLoading"
+                 class="ai-loading d-none mt-4"
+                 role="status">
+
+                <div class="spinner-border text-primary mb-3">
+                </div>
+
+                <h5>Preparing your study material...</h5>
+
+                <p class="text-muted mb-0">
+                    Your local AI model is working on your request.
+                    This may take a few minutes.
+                </p>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    {% if summary %}
+
+    <div class="card p-4 mb-4" id="aiResponse">
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-3 mb-3">
+
+            <div>
+
+                <h3 class="mb-1">
+                    <i class="bi bi-stars"></i>
+                    {{ modes[mode] }}
+                </h3>
+
+                {% if course %}
+                    <p class="text-muted mb-0">
+                        Course: {{ course }}
+                    </p>
+                {% endif %}
+
+            </div>
+
+            <div class="d-flex gap-2">
+
+                <button type="button"
+                        id="copyBtn"
+                        class="btn btn-outline-primary">
+
+                    <i class="bi bi-clipboard"></i>
+                    Copy
+
+                </button>
+
+                <button type="button"
+                        id="downloadBtn"
+                        class="btn btn-outline-primary">
+
+                    <i class="bi bi-download"></i>
+                    Download
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="ai-response-text"
+             id="responseText">{{ summary }}</div>
+
+    </div>
+
+    {% endif %}
+
+    <div class="ai-disclaimer mb-4">
+
+        <i class="bi bi-info-circle"></i>
+
+        <span>
+            AI-generated content may contain inaccuracies.
+            Always verify important information using your
+            course materials and reliable academic sources.
+        </span>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/ai_assistant.js') }}"
+        defer>
+</script>
+
+{% endblock %}

@@ -1,0 +1,73 @@
+<div class="sidebar" id="appSidebar">
+
+    <h2 class="logo">
+        🤖 StudySphere
+    </h2>
+
+    <a href="{{ url_for('dashboard') }}"
+       class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+        <i class="bi bi-house-door-fill"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a href="{{ url_for('assignments') }}"
+       class="{% if request.endpoint == 'assignments' %}active{% endif %}">
+        <i class="bi bi-book-fill"></i>
+        <span>Assignments</span>
+    </a>
+
+    <a href="{{ url_for('planner') }}"
+       class="{% if request.endpoint == 'planner' %}active{% endif %}">
+        <i class="bi bi-calendar-event-fill"></i>
+        <span>Planner</span>
+    </a>
+
+    <a href="{{ url_for('flashcards') }}"
+       class="{% if request.endpoint == 'flashcards' %}active{% endif %}">
+        <i class="bi bi-journal-bookmark-fill"></i>
+        <span>Flashcards</span>
+    </a>
+
+    <a href="{{ url_for('quizzes') }}"
+       class="{% if request.endpoint == 'quizzes' %}active{% endif %}">
+        <i class="bi bi-patch-question"></i>
+        <span>Quizzes</span>
+    </a>
+
+    <a href="{{ url_for('ai_assistant') }}"
+       class="{% if request.endpoint == 'ai_assistant' %}active{% endif %}">
+        <i class="bi bi-robot"></i>
+        <span>AI Assistant</span>
+    </a>
+
+    <a href="{{ url_for('progress') }}"
+       class="{% if request.endpoint == 'progress' %}active{% endif %}">
+        <i class="bi bi-bar-chart-fill"></i>
+        <span>Progress</span>
+    </a>
+
+    <div class="sidebar-account">
+        <div class="sidebar-divider"></div>
+
+        <a href="{{ url_for('settings') }}"
+           class="{% if request.endpoint == 'settings' %}active{% endif %}">
+            <i class="bi bi-person-circle"></i>
+            <span>Settings</span>
+        </a>
+
+        <form method="POST"
+              action="{{ url_for('logout') }}"
+              class="logout-form"
+              onsubmit="return confirm('Are you sure you want to log out of StudySphere?');">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <button type="submit" class="logout-button">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Log Out</span>
+            </button>
+
+        </form>
+    </div>
+
+</div>

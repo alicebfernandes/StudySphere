@@ -1,0 +1,138 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h1>Flashcards</h1>
+    <p>Create cards to practice and review your course material.</p>
+
+<div class="mb-4">
+
+    <a href="{{ url_for('study_flashcards') }}"
+       class="btn btn-primary">
+
+        <i class="bi bi-play-circle me-2"></i>
+        Start Study Mode
+
+    </a>
+
+</div>
+
+    <div class="card p-4 mb-4">
+        <h3>Create a Flashcard</h3>
+
+        <form method="POST" action="/flashcards">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="mb-3">
+                <label for="course" class="form-label">Course</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    id="course"
+                    name="course"
+                    placeholder="e.g. Cybersecurity"
+                    required
+                >
+            </div>
+
+            <div class="mb-3">
+                <label for="question" class="form-label">Question</label>
+                <textarea
+                    class="form-control"
+                    id="question"
+                    name="question"
+                    rows="2"
+                    placeholder="Enter your question"
+                    required
+                ></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="answer" class="form-label">Answer</label>
+                <textarea
+                    class="form-control"
+                    id="answer"
+                    name="answer"
+                    rows="3"
+                    placeholder="Enter the answer"
+                    required
+                ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Save Flashcard
+            </button>
+        </form>
+    </div>
+
+    <h3 class="mb-3">Your Flashcards</h3>
+
+    <div class="row">
+        {% for card in flashcards %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 p-3">
+                <span class="badge text-bg-primary align-self-start mb-2">
+                    {{ card[1] }}
+                </span>
+
+                <h5>{{ card[2] }}</h5>
+
+                <button
+                    class="btn btn-outline-primary mb-3"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#answer{{ card[0] }}"
+                    aria-expanded="false"
+                >
+                    Reveal Answer
+                </button>
+
+                <div class="collapse" id="answer{{ card[0] }}">
+                    <div class="card card-body mb-3">
+                        {{ card[3] }}
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 mt-auto">
+
+                <a href="{{ url_for('edit_flashcard', card_id=card[0]) }}"
+                class="btn btn-outline-primary btn-sm">
+
+                    <i class="bi bi-pencil me-1"></i>
+                    Edit
+
+                </a>
+
+                <form
+                    method="POST"
+                    action="{{ url_for('delete_flashcard', card_id=card[0]) }}"
+                    onsubmit="return confirm('Delete this flashcard?');"
+                >
+
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <button type="submit"
+                            class="btn btn-outline-danger btn-sm">
+
+                        <i class="bi bi-trash3 me-1"></i>
+                        Delete
+
+                    </button>
+
+                </form>
+
+            </div>
+            </div>
+
+        </div>
+        {% else %}
+        <div class="col-12">
+            <p>You haven't created any flashcards yet. Add your first one above!</p>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,169 @@
+/* StudySphere AI Assistant */
+
+.ai-intro {
+    background: linear-gradient(
+        135deg,
+        #f4efff,
+        #e8def8
+    );
+    border: 1px solid #e0d5f4;
+    border-radius: 22px;
+    padding: 30px;
+    color: #40345e;
+}
+
+.ai-intro h1 {
+    font-weight: 700;
+}
+
+.ai-intro p {
+    color: #6e6285;
+    max-width: 750px;
+}
+
+.ai-powered-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #7562b4;
+}
+
+.ai-local-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #ffffff;
+    color: #65539e;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Assistance mode selection */
+
+.ai-mode-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.ai-mode-option {
+    position: relative;
+}
+
+.ai-mode-option input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.ai-mode-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    min-height: 145px;
+    padding: 20px;
+    border: 2px solid #e8e3f0;
+    border-radius: 16px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ai-mode-card:hover {
+    border-color: #b8a6e5;
+    transform: translateY(-2px);
+}
+
+.ai-mode-option input:checked + .ai-mode-card {
+    background: #f2ecff;
+    border-color: #9380ce;
+    box-shadow: 0 4px 12px rgba(147, 128, 206, 0.12);
+}
+
+.ai-mode-option input:focus-visible + .ai-mode-card {
+    outline: 3px solid #9380ce;
+    outline-offset: 3px;
+}
+
+.ai-mode-icon {
+    font-size: 1.7rem;
+    color: #9380ce;
+}
+
+.ai-mode-card strong {
+    color: #40345e;
+    font-size: 0.95rem;
+}
+
+.ai-mode-card span {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #777084;
+}
+
+/* Loading animation */
+
+.ai-loading {
+    text-align: center;
+    background: #f7f3ff;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+/* Generated AI response */
+
+.ai-response-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.9;
+    font-size: 1rem;
+    color: #40394c;
+    padding: 10px 0;
+}
+
+#aiResponse {
+    scroll-margin-top: 90px;
+}
+
+/* AI accuracy notice */
+
+.ai-disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px 20px;
+    border-radius: 12px;
+    background: #f2eff8;
+    color: #706780;
+    font-size: 0.85rem;
+}
+
+/* Responsive layout */
+
+@media (max-width: 992px) {
+
+    .ai-mode-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .ai-mode-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ai-intro {
+        padding: 20px;
+    }
+
+    .ai-mode-card {
+        min-height: 110px;
+    }
+
+}

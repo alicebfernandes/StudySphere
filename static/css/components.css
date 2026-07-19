@@ -1,0 +1,35 @@
+.stat-card{
+
+    background: var(--card);
+
+    border-radius: var(--radius);
+
+    padding:24px;
+
+    box-shadow: var(--shadow);
+
+    transition:.3s;
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-4px);
+
+}
+
+.stat-number{
+
+    font-size:2rem;
+
+    font-weight:bold;
+
+    color:var(--primary);
+
+}
+
+.stat-title{
+
+    color:var(--text-light);
+
+}

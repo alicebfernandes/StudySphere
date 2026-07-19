@@ -1,0 +1,281 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+
+    {% if show_welcome %}
+        <div id="welcomeNotification"
+             class="alert alert-primary alert-dismissible fade show d-flex align-items-center gap-2 mb-4"
+             role="status">
+            <i class="bi bi-check-circle-fill"></i>
+            <div>
+                <strong>Welcome back!</strong>
+                You're signed in and ready to study.
+            </div>
+            <button type="button"
+                    class="btn-close ms-auto"
+                    data-bs-dismiss="alert"
+                    aria-label="Close">
+            </button>
+        </div>
+    {% endif %}
+
+
+
+       <!-- Personalized Dashboard Welcome -->
+<div class="dashboard-welcome mb-4">
+    <div class="dashboard-welcome-content">
+
+        <span class="welcome-eyebrow">
+            <i class="bi bi-stars me-1"></i>
+            YOUR STUDY SPACE
+        </span>
+
+        <h1>{{ greeting }}!</h1>
+
+        <p>
+            Ready to make progress? Keep track of your coursework
+            and stay on top of your deadlines.
+        </p>
+
+        <div class="dashboard-date">
+            <i class="bi bi-calendar3 me-2"></i>
+            {{ today_date }}
+        </div>
+
+    </div>
+
+    <a href="{{ url_for('assignments') }}" class="btn dashboard-add-btn">
+        <i class="bi bi-plus-lg me-2"></i>
+        Add Assignment
+    </a>
+</div>
+
+
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-4 dashboard-stats">
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card stat-card stat-card-lavender h-100">
+                <div class="stat-card-top">
+                    <div class="stat-icon">
+                        <i class="bi bi-journal-text"></i>
+                    </div>
+                    <span class="stat-label">TOTAL ASSIGNMENTS</span>
+                </div>
+
+                <h2 class="stat-number">{{ total_assignments }}</h2>
+                <p class="stat-description">All your assignments</p>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card stat-card h-100">
+                <div class="stat-card-top">
+                    <div class="stat-icon">
+                        <i class="bi bi-check2-circle"></i>
+                    </div>
+                    <span class="stat-label">COMPLETED</span>
+                </div>
+
+                <h2 class="stat-number">{{ completed_assignments }}</h2>
+                <p class="stat-description">Assignments finished</p>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card stat-card h-100">
+
+                <div class="stat-card-top">
+                    <div class="stat-icon">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+                    <span class="stat-label">PENDING</span>
+                </div>
+
+
+                <h2 class="stat-number">{{ pending_assignments }}</h2>
+                <p class="stat-description">Still to do</p>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card stat-card h-100">
+                <div class="stat-card-top">
+                    <div class="stat-icon">
+                        <i class="bi bi-book"></i>
+                    </div>
+                    <span class="stat-label">COURSES</span>
+                </div>
+
+                <h2 class="stat-number">{{ total_courses }}</h2>
+                <p class="stat-description">Courses with assignments</p>
+            </div>
+        </div>
+
+    </div>
+
+
+       <!-- Assignment Progress -->
+    <div class="card assignment-progress-card p-4 mb-4">
+
+        <div class="progress-heading">
+            <div>
+                <h4>Assignment Progress</h4>
+                <p>Keep up the great work, one assignment at a time.</p>
+            </div>
+
+            <div class="progress-heading-icon">
+                <i class="bi bi-graph-up-arrow"></i>
+            </div>
+        </div>
+
+        {% if total_assignments > 0 %}
+            {% set progress = (completed_assignments / total_assignments * 100)|round|int %}
+
+            <div class="progress-summary">
+                <div>
+                    <span class="progress-label">Overall completion</span>
+                    <div class="progress-percentage">{{ progress }}%</div>
+                </div>
+
+                <span class="progress-count">
+                    {{ completed_assignments }} of {{ total_assignments }} completed
+                </span>
+            </div>
+
+            <div class="progress assignment-progress-bar"
+                 role="progressbar"
+                 aria-label="Assignment completion progress"
+                 aria-valuenow="{{ progress }}"
+                 aria-valuemin="0"
+                 aria-valuemax="100">
+
+                <div class="progress-bar assignment-progress-fill"
+                     style="width: {{ progress }}%;">
+                </div>
+            </div>
+
+            <div class="progress-details">
+                <div class="progress-detail-item">
+                    <span class="progress-dot completed-dot"></span>
+                    <span>Completed</span>
+                    <strong>{{ completed_assignments }}</strong>
+                </div>
+
+                <div class="progress-detail-item">
+                    <span class="progress-dot pending-dot"></span>
+                    <span>Pending</span>
+                    <strong>{{ pending_assignments }}</strong>
+                </div>
+            </div>
+
+            {% if pending_assignments == 0 %}
+                <div class="progress-message">
+                    <i class="bi bi-stars me-2"></i>
+                    Amazing! You've completed all your assignments!
+                </div>
+            {% elif completed_assignments == 0 %}
+                <div class="progress-message">
+                    <i class="bi bi-lightbulb me-2"></i>
+                    Ready to get started? Complete your first assignment to build momentum.
+                </div>
+            {% else %}
+                <div class="progress-message">
+                    <i class="bi bi-emoji-smile me-2"></i>
+                    You're making progress! Keep going and you'll get there.
+                </div>
+            {% endif %}
+
+        {% else %}
+            <div class="progress-empty-state">
+                <i class="bi bi-bar-chart-line"></i>
+                <h5>Your progress starts here</h5>
+                <p>Add your first assignment to start tracking your achievements.</p>
+                <a href="{{ url_for('assignments') }}" class="btn progress-add-btn">
+                    <i class="bi bi-plus-lg me-2"></i>
+                    Add Assignment
+                </a>
+            </div>
+        {% endif %}
+
+    </div>
+
+    <!-- Upcoming Assignments -->
+    <div class="card p-4 upcoming-assignments">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <h4 class="mb-0">Upcoming Assignments</h4>
+            <a href="{{ url_for('assignments') }}">View all</a>
+        </div>
+
+        {% if upcoming_assignments %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Assignment</th>
+                            <th>Course</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for assignment in upcoming_assignments %}
+                            <tr>
+                                <td>{{ assignment[0] }}</td>
+                                <td>{{ assignment[1] }}</td>
+                                <td>{{ assignment[2] }}</td>
+
+                                <td>
+                                    {% if assignment[3] == "Overdue" %}
+                                        <span class="badge text-bg-danger">
+                                            Overdue
+                                        </span>
+
+                                    {% elif assignment[3] == "Due today" %}
+                                        <span class="badge text-bg-danger">
+                                            Due today
+                                        </span>
+
+                                    {% elif assignment[3] == "Due soon" %}
+                                        <span class="badge text-bg-warning">
+                                            Due soon
+                                        </span>
+
+                                    {% elif assignment[3] == "Date unavailable" %}
+                                        <span class="badge text-bg-secondary">
+                                            Date unavailable
+                                        </span>
+
+                                    {% else %}
+                                        <span class="badge text-bg-success">
+                                            Upcoming
+                                        </span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        {% else %}
+            <p class="text-muted mb-0">
+                No pending assignments right now. Add an assignment or enjoy being caught up!
+            </p>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

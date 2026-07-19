@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block title %}
+Flashcard Study Mode
+{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/flashcards.css') }}">
+
+<div class="container mt-4">
+
+    <a href="{{ url_for('flashcards') }}"
+       class="btn btn-outline-secondary mb-3">
+        <i class="bi bi-arrow-left"></i>
+        Back to Flashcards
+    </a>
+
+    <h1>Flashcard Study Mode</h1>
+
+    <p class="text-muted">
+        Test your knowledge, review difficult concepts,
+        and build confidence.
+    </p>
+
+    {% if cards %}
+
+    <div class="card p-4 mb-4">
+
+        <div class="row align-items-end">
+
+            <div class="col-md-8 mb-3">
+
+                <label for="courseFilter" class="form-label">
+                    Select a Course
+                </label>
+
+                <select id="courseFilter" class="form-select">
+
+                    <option value="">All Courses</option>
+
+                    {% for course in courses %}
+                        <option value="{{ course }}">
+                            {{ course }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+                <button id="shuffleBtn"
+                        class="btn btn-outline-primary w-100">
+                    <i class="bi bi-shuffle"></i>
+                    Shuffle Cards
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="d-flex justify-content-between mb-2">
+
+            <span id="cardCourse"></span>
+
+            <span id="cardCounter"></span>
+
+        </div>
+
+        <div class="progress mb-4" style="height: 8px;">
+
+            <div id="studyProgress"
+                 class="progress-bar">
+            </div>
+
+        </div>
+
+        <button type="button"
+                id="studyCard"
+                class="study-flashcard">
+
+            <span id="cardSide"
+                  class="flashcard-side">
+                QUESTION
+            </span>
+
+            <span id="cardText"
+                  class="flashcard-text">
+            </span>
+
+            <span class="flashcard-hint">
+                <i class="bi bi-arrow-repeat"></i>
+                Click to flip card
+            </span>
+
+        </button>
+
+        <div class="d-flex gap-3 mt-4">
+
+            <button id="reviewBtn"
+                    class="btn btn-outline-warning flex-fill">
+                <i class="bi bi-arrow-repeat"></i>
+                Needs Review
+            </button>
+
+            <button id="knownBtn"
+                    class="btn btn-outline-success flex-fill">
+                <i class="bi bi-check-circle"></i>
+                I Know This
+            </button>
+
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+
+            <button id="previousBtn"
+                    class="btn btn-outline-secondary">
+                <i class="bi bi-chevron-left"></i>
+                Previous
+            </button>
+
+            <button id="nextBtn"
+                    class="btn btn-outline-secondary">
+                Next
+                <i class="bi bi-chevron-right"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="card p-4 mb-4">
+
+        <h4>Study Session Progress</h4>
+
+        <div class="row text-center mt-3">
+
+            <div class="col-4">
+                <p class="text-muted">Studied</p>
+                <h2 id="studiedCount">0</h2>
+            </div>
+
+            <div class="col-4">
+                <p class="text-muted">Known</p>
+                <h2 id="knownCount"
+                    class="text-success">0</h2>
+            </div>
+
+            <div class="col-4">
+                <p class="text-muted">Needs Review</p>
+                <h2 id="reviewCount"
+                    class="text-warning">0</h2>
+            </div>
+
+        </div>
+
+        <p id="sessionMessage"
+           class="text-center mt-3"
+           role="status">
+        </p>
+
+        <button id="restartBtn"
+                class="btn btn-outline-primary mt-3">
+            <i class="bi bi-arrow-counterclockwise"></i>
+            Restart Study Session
+        </button>
+
+    </div>
+
+    <script id="flashcardData" type="application/json">
+        {{ cards | tojson }}
+    </script>
+
+    <script src="{{ url_for('static', filename='js/flashcards.js') }}"
+            defer>
+    </script>
+
+    {% else %}
+
+    <div class="card p-5 text-center">
+
+        <i class="bi bi-journal-plus fs-1 mb-3"></i>
+
+        <h3>No Flashcards Yet</h3>
+
+        <p>Create some flashcards before starting a study session.</p>
+
+        <a href="{{ url_for('flashcards') }}"
+           class="btn btn-primary">
+            Create Flashcards
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

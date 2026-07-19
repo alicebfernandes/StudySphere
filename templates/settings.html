@@ -1,0 +1,360 @@
+{% extends "base.html" %}
+
+{% block title %}Settings{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h1>
+        <i class="bi bi-gear"></i>
+        Account Settings
+    </h1>
+
+    <p class="text-muted">
+        Manage your personal information and account security.
+    </p>
+
+    {% if success %}
+
+    <div class="alert alert-success alert-dismissible fade show"
+         role="alert">
+
+        <i class="bi bi-check-circle me-2"></i>
+
+        {{ success }}
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert">
+        </button>
+
+    </div>
+
+    {% endif %}
+
+    {% if error %}
+
+    <div class="alert alert-danger alert-dismissible fade show"
+         role="alert">
+
+        <i class="bi bi-exclamation-circle me-2"></i>
+
+        {{ error }}
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert">
+        </button>
+
+    </div>
+
+    {% endif %}
+
+    <!-- Account overview -->
+
+    <div class="card p-4 mb-4"
+         style="background: linear-gradient(135deg, #f4efff, #e8def8);
+                border: 1px solid #e0d5f4;
+                border-radius: 20px;">
+
+        <div class="d-flex align-items-center gap-3">
+
+            <div class="d-flex align-items-center
+                        justify-content-center rounded-circle"
+                 style="width: 75px;
+                        height: 75px;
+                        background: #9380ce;
+                        color: white;
+                        font-size: 30px;
+                        font-weight: 600;
+                        flex-shrink: 0;">
+
+                {{ username[0] | upper }}
+
+            </div>
+
+            <div>
+
+                <h3 class="mb-1"
+                    style="color: #40345e;">
+
+                    {{ username }}
+
+                </h3>
+
+                <p class="mb-1 text-break"
+                   style="color: #7562b4;">
+
+                    {{ email }}
+
+                </p>
+
+                <span class="badge rounded-pill"
+                      style="background: #9380ce;">
+
+                    Student Account
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Personal information -->
+
+    <div class="card p-4 mb-4">
+
+        <h4>
+            <i class="bi bi-person me-2"></i>
+            Personal Information
+        </h4>
+
+        <p class="text-muted">
+            Update your username and email address.
+        </p>
+
+        <form method="POST"
+              action="{{ url_for('settings') }}">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <input type="hidden"
+                name="action"
+                value="update_profile">
+
+            <div class="mb-3">
+
+                <label for="username" class="form-label">
+                    Username
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="username"
+                       name="username"
+                       value="{{ username }}"
+                       maxlength="50"
+                       required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label for="email" class="form-label">
+                    Email Address
+                </label>
+
+                <input type="email"
+                       class="form-control"
+                       id="email"
+                       name="email"
+                       value="{{ email }}"
+                       maxlength="150"
+                       required>
+
+                <div class="form-text">
+                    This email is used to log into your account.
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label for="profile_password"
+                       class="form-label">
+
+                    Confirm Current Password
+
+                </label>
+
+                <input type="password"
+                       class="form-control"
+                       id="profile_password"
+                       name="profile_password"
+                       autocomplete="current-password"
+                       placeholder="Enter your current password"
+                       required>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                <i class="bi bi-check-circle me-1"></i>
+                Save Changes
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Account security -->
+
+    <div class="card p-4 mb-4">
+
+        <h4>
+            <i class="bi bi-shield-lock me-2"></i>
+            Account Security
+        </h4>
+
+        <p class="text-muted">
+            Change your password to keep your account secure.
+        </p>
+
+        <form method="POST"
+              action="{{ url_for('settings') }}">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <input type="hidden"
+                   name="action"
+                   value="change_password">
+
+            <div class="mb-3">
+
+                <label for="current_password"
+                       class="form-label">
+
+                    Current Password
+
+                </label>
+
+                <input type="password"
+                       class="form-control"
+                       id="current_password"
+                       name="current_password"
+                       autocomplete="current-password"
+                       required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label for="new_password"
+                       class="form-label">
+
+                    New Password
+
+                </label>
+
+                <input type="password"
+                       class="form-control"
+                       id="new_password"
+                       name="new_password"
+                       autocomplete="new-password"
+                       minlength="8"
+                       required>
+
+                <div class="form-text">
+                    Your password must contain at least 8 characters.
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label for="confirm_password"
+                       class="form-label">
+
+                    Confirm New Password
+
+                </label>
+
+                <input type="password"
+                       class="form-control"
+                       id="confirm_password"
+                       name="confirm_password"
+                       autocomplete="new-password"
+                       minlength="8"
+                       required>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                <i class="bi bi-lock me-1"></i>
+                Update Password
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Application information -->
+
+    <div class="card p-4 mb-4">
+
+        <h4>
+            <i class="bi bi-info-circle me-2"></i>
+            About StudySphere AI
+        </h4>
+
+        <p class="text-muted">
+            Your personal academic organization and
+            AI-powered learning platform.
+        </p>
+
+        <div class="table-responsive">
+
+            <table class="table align-middle mb-0">
+
+                <tbody>
+
+                    <tr>
+                        <th>Application Version</th>
+                        <td>1.0</td>
+                    </tr>
+
+                    <tr>
+                        <th>Backend</th>
+                        <td>Python and Flask</td>
+                    </tr>
+
+                    <tr>
+                        <th>Database</th>
+                        <td>SQLite</td>
+                    </tr>
+
+                    <tr>
+                        <th>AI Provider</th>
+                        <td>Local Ollama</td>
+                    </tr>
+
+                    <tr>
+                        <th>AI Model</th>
+                        <td>Gemma (gemma4:e2b)</td>
+                    </tr>
+
+                    <tr>
+                        <th>Project</th>
+                        <td>Computer Science Senior Capstone</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="text-center text-muted small mb-4">
+
+        StudySphere AI &copy; 2026
+
+        <br>
+
+        Developed as a Senior Capstone Project
+        at Central Methodist University.
+
+    </div>
+
+</div>
+
+{% endblock %}

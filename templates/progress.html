@@ -1,0 +1,116 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+    <h1 class="mb-2">My Progress</h1>
+    <p class="text-muted mb-4">
+        Track your assignments, quiz results, and study activity.
+    </p>
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Assignments Completed</p>
+                    <h2>{{ completed_assignments }} / {{ total_assignments }}</h2>
+                    <div class="progress mt-3">
+                        <div class="progress-bar"
+                             role="progressbar"
+                             style="width: {{ assignment_percentage }}%;"
+                             aria-valuenow="{{ assignment_percentage }}"
+                             aria-valuemin="0"
+                             aria-valuemax="100">
+                        </div>
+                    </div>
+                    <small class="text-muted">
+                        {{ assignment_percentage }}% completed
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Quizzes Taken</p>
+                    <h2>{{ total_quizzes }}</h2>
+                    <p class="text-muted mb-0">
+                        Completed quiz attempts
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Average Quiz Score</p>
+                    <h2>{{ quiz_percentage }}%</h2>
+                    <p class="text-muted mb-0">
+                        {{ average_score_display }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Study Sessions</p>
+                    <h2>{{ total_sessions }}</h2>
+                    <p class="text-muted mb-0">
+                        {{ total_study_minutes // 60 }} hours
+                        {{ total_study_minutes % 60 }} minutes recorded
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h4 class="mb-3">Recent Quiz Results</h4>
+
+            {% if recent_quizzes %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Quiz</th>
+                                <th>Score</th>
+                                <th>Percentage</th>
+                                <th>Date Taken</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for quiz in recent_quizzes %}
+                                <tr>
+                                    <td>{{ quiz[0] }}</td>
+                                    <td>{{ quiz[1] }} / {{ quiz[2] }}</td>
+                                    <td>
+                                        {% if quiz[2] > 0 %}
+                                            {{ (quiz[1] / quiz[2] * 100) | round | int }}%
+                                        {% else %}
+                                            N/A
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ quiz[3] }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted mb-0">
+                    No quiz results yet. Complete a quiz to see your results here.
+                </p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

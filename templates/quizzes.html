@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <h1>
+        <i class="bi bi-patch-question"></i>
+        AI Quiz Generator
+    </h1>
+
+    <p class="text-muted mb-4">
+        Create personalized quizzes and test your knowledge.
+    </p>
+
+    {% if error %}
+    <div class="alert alert-danger">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <div class="card shadow-sm p-4 mb-4">
+
+        <h3 class="mb-3">Create a New Quiz</h3>
+
+        <form method="POST"
+            action="{{ url_for('quizzes') }}"
+            id="quizGeneratorForm">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="mb-3">
+
+                <label for="topic" class="form-label">
+                    Subject or Topic
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    id="topic"
+                    name="topic"
+                    placeholder="e.g. Python, Biology, Marketing"
+                    maxlength="150"
+                    required
+                >
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label for="difficulty" class="form-label">
+                        Difficulty
+                    </label>
+
+                    <select
+                        class="form-select"
+                        id="difficulty"
+                        name="difficulty"
+                    >
+                        <option value="Easy">Easy</option>
+                        <option value="Medium" selected>
+                            Medium
+                        </option>
+                        <option value="Hard">Hard</option>
+                    </select>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label for="question_count" class="form-label">
+                        Number of Questions
+                    </label>
+
+                    <select
+                        class="form-select"
+                        id="question_count"
+                        name="question_count"
+                    >
+                        <option value="5">5 Questions</option>
+                        <option value="10">10 Questions</option>
+                        <option value="15">15 Questions</option>
+                        <option value="20">20 Questions</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label for="notes" class="form-label">
+                    Study Notes (Optional)
+                </label>
+
+                <textarea
+                    class="form-control"
+                    id="notes"
+                    name="notes"
+                    rows="5"
+                    maxlength="12000"
+                    placeholder="Paste your lecture notes or study material..."
+                ></textarea>
+
+                <small class="text-muted">
+                    Provide notes to generate questions
+                    based on your own study material.
+                </small>
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+                id="generateButton"
+            >
+                <i class="bi bi-stars"></i>
+                Generate Quiz
+            </button>
+
+            <div
+                id="loadingMessage"
+                class="alert alert-info mt-3 d-none"
+            >
+                <div
+                    class="spinner-border spinner-border-sm me-2"
+                    role="status"
+                ></div>
+
+                AI is creating your quiz.
+                This may take a few moments...
+            </div>
+
+        </form>
+
+        <small class="text-muted mt-3">
+            AI-generated questions may contain inaccuracies.
+            Always verify important information.
+        </small>
+
+    </div>
+
+    <h3 class="mb-3">Your Generated Quizzes</h3>
+
+    <div class="row g-3">
+
+        {% for quiz in saved_quizzes %}
+
+        <div class="col-md-6 col-xl-4">
+
+            <div class="card shadow-sm h-100 p-3">
+
+                <h5>{{ quiz[1] }}</h5>
+
+                <p class="text-muted mb-2">
+                    {{ quiz[3] }} questions
+                    &middot; {{ quiz[2] }}
+                </p>
+
+                {% if quiz[5] == 1 %}
+
+                <span class="badge text-bg-success align-self-start">
+                    Completed
+                </span>
+
+                {% else %}
+
+                <span class="badge text-bg-secondary align-self-start">
+                    Not Completed
+                </span>
+
+                {% endif %}
+
+                <small class="text-muted mt-3 mb-3">
+                    Created: {{ quiz[4] }}
+                </small>
+
+                <a
+                    href="{{ url_for('take_quiz', quiz_id=quiz[0]) }}"
+                    class="btn btn-outline-primary mt-auto"
+                >
+                    {% if quiz[5] == 1 %}
+                        Retake Quiz
+                    {% else %}
+                        Start Quiz
+                    {% endif %}
+                </a>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="col-12">
+
+            <div class="card p-4 text-center">
+
+                <h5>No quizzes yet</h5>
+
+                <p class="text-muted mb-0">
+                    Generate your first personalized quiz above.
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<script>
+
+    document.getElementById("quizGeneratorForm")
+        .addEventListener("submit", function () {
+
+            document.getElementById("generateButton")
+                .disabled = true;
+
+            document.getElementById("generateButton")
+                .textContent = "Generating...";
+
+            document.getElementById("loadingMessage")
+                .classList.remove("d-none");
+
+        });
+
+</script>
+
+{% endblock %}

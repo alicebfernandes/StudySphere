@@ -1,0 +1,99 @@
+/* Interactive Flashcard Study Mode */
+
+.study-flashcard {
+    width: 100%;
+    min-height: 280px;
+    padding: 35px;
+    border: 2px solid #d9cef5;
+    border-radius: 22px;
+    background: linear-gradient(
+        135deg,
+        #f5f0ff,
+        #e9e0fa
+    );
+    color: #40345e;
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.study-flashcard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(117, 98, 180, 0.15);
+}
+
+.study-flashcard:focus-visible {
+    outline: 3px solid #9380ce;
+    outline-offset: 4px;
+}
+
+.study-flashcard.showing-answer {
+    background: linear-gradient(
+        135deg,
+        #edf8f1,
+        #d9f0e2
+    );
+    border-color: #b4dcc2;
+    color: #285b3b;
+}
+
+.flashcard-side {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.flashcard-text {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.6;
+    text-align: center;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.flashcard-hint {
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+#cardCourse {
+    font-weight: 600;
+    color: #7562b4;
+}
+
+#cardCounter {
+    color: #777;
+}
+
+#studyProgress {
+    background-color: #9380ce;
+    transition: width 0.3s ease;
+}
+
+#sessionMessage {
+    color: #7562b4;
+    font-weight: 600;
+}
+
+@media (max-width: 576px) {
+
+    .study-flashcard {
+        min-height: 230px;
+        padding: 20px;
+    }
+
+    .flashcard-text {
+        font-size: 1.2rem;
+    }
+
+}

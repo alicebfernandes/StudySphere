@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <a
+        href="{{ url_for('quizzes') }}"
+        class="btn btn-outline-secondary mb-3"
+    >
+        <i class="bi bi-arrow-left"></i>
+        Back to Quizzes
+    </a>
+
+    <h1>{{ quiz[1] }}</h1>
+
+    <p class="text-muted">
+        {{ quiz[2] }} difficulty
+        &middot; {{ questions|length }} questions
+    </p>
+
+    {% if error %}
+
+    <div class="alert alert-danger">
+        {{ error }}
+    </div>
+
+    {% endif %}
+
+    {% if not submitted %}
+
+    <div class="card shadow-sm p-4">
+
+        <h3 class="mb-4">Test Your Knowledge</h3>
+
+        <form
+            method="POST"
+            action="{{ url_for('take_quiz', quiz_id=quiz[0]) }}"
+        >
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            {% for question in questions %}
+
+            <div class="border rounded p-3 mb-4">
+
+                <h5 class="mb-3">
+                    {{ loop.index }}. {{ question.question }}
+                </h5>
+
+                {% for option in question.options %}
+
+                <div class="form-check mb-2">
+
+                    <input
+                        class="form-check-input"
+                        type="radio"
+                        name="question_{{ question.id }}"
+                        id="q{{ question.id }}_{{ loop.index0 }}"
+                        value="{{ loop.index0 }}"
+                        {% if question.user_answer is defined
+                              and question.user_answer == loop.index0 %}
+                            checked
+                        {% endif %}
+                        required
+                    >
+
+                    <label
+                        class="form-check-label"
+                        for="q{{ question.id }}_{{ loop.index0 }}"
+                    >
+                        {{ option }}
+                    </label>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary">
+                Submit Quiz
+            </button>
+
+        </form>
+
+    </div>
+
+    {% else %}
+
+    {% set percentage =
+        (score / questions|length * 100)|round|int
+    %}
+
+    <div class="card shadow-sm p-4 mb-4 text-center">
+
+        <h3>Quiz Results</h3>
+
+        <h1 class="display-4 text-primary">
+            {{ percentage }}%
+        </h1>
+
+        <h5>
+            {{ score }} / {{ questions|length }} Correct
+        </h5>
+
+        <div class="progress my-3">
+
+            <div
+                class="progress-bar"
+                role="progressbar"
+                style="width: {{ percentage }}%;"
+                aria-valuenow="{{ percentage }}"
+                aria-valuemin="0"
+                aria-valuemax="100"
+            ></div>
+
+        </div>
+
+        {% if percentage >= 80 %}
+
+        <p class="text-success">
+            Great work! Keep up the momentum.
+        </p>
+
+        {% elif percentage >= 60 %}
+
+        <p>
+            Good progress! Review the questions below.
+        </p>
+
+        {% else %}
+
+        <p>
+            Keep practicing. Every attempt helps you improve.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+    <h3 class="mb-3">Review Your Answers</h3>
+
+    {% for question in questions %}
+
+    <div class="card shadow-sm p-3 mb-3">
+
+        <div class="d-flex justify-content-between
+                    align-items-start gap-3">
+
+            <h5>
+                {{ loop.index }}. {{ question.question }}
+            </h5>
+
+            {% if question.user_answer == question.answer %}
+
+            <span class="badge text-bg-success">
+                Correct
+            </span>
+
+            {% else %}
+
+            <span class="badge text-bg-danger">
+                Incorrect
+            </span>
+
+            {% endif %}
+
+        </div>
+
+        <p class="mt-3 mb-2">
+
+            Your answer:
+
+            <strong>
+                {{ question.options[question.user_answer]
+                   if question.user_answer is not none
+                   else "Not answered" }}
+            </strong>
+
+        </p>
+
+        <p class="mb-2 text-success">
+
+            Correct answer:
+
+            <strong>
+                {{ question.options[question.answer] }}
+            </strong>
+
+        </p>
+
+        <div class="bg-light rounded p-3">
+
+            <strong>Explanation:</strong>
+
+            <p class="mb-0">
+                {{ question.explanation }}
+            </p>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+    <div class="d-flex gap-2 mt-4">
+
+        <a
+            href="{{ url_for('take_quiz', quiz_id=quiz[0]) }}"
+            class="btn btn-outline-primary"
+        >
+            Retake Quiz
+        </a>
+
+        <a
+            href="{{ url_for('quizzes') }}"
+            class="btn btn-primary"
+        >
+            Generate Another Quiz
+        </a>
+
+        <a
+            href="{{ url_for('progress') }}"
+            class="btn btn-outline-secondary"
+        >
+            View Progress
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
