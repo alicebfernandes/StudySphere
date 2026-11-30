@@ -9,6 +9,12 @@
     <div class="card p-4 mb-4">
         <h3>Add a Study Session</h3>
 
+        {% if error %}
+            <div class="alert alert-danger" role="alert">
+                {{ error }}
+            </div>
+        {% endif %}
+
         <form method="POST" action="/planner">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
@@ -20,6 +26,7 @@
                     id="course"
                     name="course"
                     placeholder="e.g. Cybersecurity"
+                    maxlength="150"
                     required
                 >
             </div>
@@ -32,7 +39,9 @@
                     id="topic"
                     name="topic"
                     placeholder="e.g. Network security"
+                    maxlength="200"
                     required
+
                 >
             </div>
 
@@ -50,11 +59,12 @@
             <div class="mb-3">
                 <label for="duration" class="form-label">Duration (minutes)</label>
                 <input
-                    type="number"
+                   type="number"
                     class="form-control"
                     id="duration"
                     name="duration"
                     min="1"
+                    max="1440"
                     value="60"
                     required
                 >

@@ -29,6 +29,8 @@ def initialize_database():
 
     try:
 
+        connection.execute("BEGIN")
+
         # Student accounts
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS users (

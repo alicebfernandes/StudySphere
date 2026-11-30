@@ -287,16 +287,35 @@ def dashboard():
 def assignments():
 
     user_id = session["user_id"]
+    error = None
 
     connection = get_db_connection()
     cursor = connection.cursor()
 
     if request.method == "POST":
-        title = request.form["title"].strip()
-        course = request.form["course"].strip()
-        due_date = request.form["due_date"]
 
-        if title and course and due_date:
+        title = request.form.get("title", "").strip()
+        course = request.form.get("course", "").strip()
+        due_date = request.form.get("due_date", "").strip()
+
+        if not title or not course or not due_date:
+            error = "Please complete all assignment fields."
+
+        elif len(title) > 200:
+            error = "Assignment title must not exceed 200 characters."
+
+        elif len(course) > 150:
+            error = "Course name must not exceed 150 characters."
+
+        else:
+            try:
+                datetime.strptime(due_date, "%Y-%m-%d")
+
+            except ValueError:
+                error = "Please enter a valid due date."
+
+        if error is None:
+
             cursor.execute("""
                 INSERT INTO assignments
                 (title, course, due_date, completed, user_id)
@@ -304,6 +323,9 @@ def assignments():
             """, (title, course, due_date, user_id))
 
             connection.commit()
+            connection.close()
+
+            return redirect(url_for("assignments"))
 
     cursor.execute("""
         SELECT id, title, course, due_date, completed
@@ -313,11 +335,13 @@ def assignments():
     """, (user_id,))
 
     all_assignments = cursor.fetchall()
+
     connection.close()
 
     return render_template(
         "assignments.html",
-        assignments=all_assignments
+        assignments=all_assignments,
+        error=error
     )
 
 
@@ -440,15 +464,17 @@ def edit_assignment(assignment_id):
 def planner():
 
     user_id = session["user_id"]
+    error = None
 
     connection = get_db_connection()
     cursor = connection.cursor()
 
     # Save a new study session
     if request.method == "POST":
+
         course = request.form.get("course", "").strip()
         topic = request.form.get("topic", "").strip()
-        study_date = request.form.get("study_date", "")
+        study_date = request.form.get("study_date", "").strip()
         duration = request.form.get("duration", "")
 
         try:
@@ -456,7 +482,27 @@ def planner():
         except ValueError:
             duration = 0
 
-        if course and topic and study_date and duration > 0:
+        if not course or not topic or not study_date:
+            error = "Please complete all study session fields."
+
+        elif len(course) > 150:
+            error = "Course name must not exceed 150 characters."
+
+        elif len(topic) > 200:
+            error = "Study topic must not exceed 200 characters."
+
+        elif duration <= 0 or duration > 1440:
+            error = "Duration must be between 1 and 1440 minutes."
+
+        else:
+            try:
+                datetime.strptime(study_date, "%Y-%m-%d")
+
+            except ValueError:
+                error = "Please enter a valid study date."
+
+        if error is None:
+
             cursor.execute("""
                 INSERT INTO study_sessions
                 (course, topic, study_date, duration, user_id)
@@ -480,7 +526,11 @@ def planner():
 
     connection.close()
 
-    return render_template("planner.html", sessions=sessions)
+    return render_template(
+        "planner.html",
+        sessions=sessions,
+        error=error
+    )
 
 @app.route("/planner/delete/<int:session_id>", methods=["POST"])
 def delete_study_session(session_id):
@@ -1669,4 +1719,8 @@ def logout():
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5001)
+    app.run(
+        host="127.0.0.1",
+        port=5001,
+        debug=False
+    )
